@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPLICE! — Cut Two Words, Weld a New One</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="stage">
+  <header class="topbar">
+    <div class="logo">SPLICE<span class="logo-bang">!</span></div>
+    <button id="btn-mute" type="button" class="mute">🔊 Sound (M)</button>
+  </header>
+
+  <!-- Title / how-to-play screen -->
+  <section id="screen-title" class="screen">
+    <h1 class="title">SPLICE<span class="bang">!</span></h1>
+    <p class="tagline">Cut two words. Weld them into a brand-new word.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Cut word 1</b> — click a ✂ between its letters to keep the front part.</li>
+        <li><b>Cut word 2</b> — click a ✂ to keep the back part.</li>
+        <li><b>Weld!</b> — press <b>Enter</b>. If the weld is a real word in the book, it scores.</li>
+      </ol>
+      <div class="twist">
+        <b>THE TWIST — you don't guess words, you build them.</b>
+        Every round hands you two seed words; the word you score with doesn't exist
+        until you splice it. <span class="example">SUN + FLOWER → SUNFLOWER</span> —
+        but sometimes gluing them is a dud, and the real word hides in a cut inside
+        both: <span class="example">SNOW + FLAKE → SNAKE</span>. Hidden welds pay +40.
+        Any real word in the book scores — find the sneaky welds, not just the obvious one.
+      </div>
+      <p class="rules">
+        10 rounds · 2:30 on the clock · 3 tries per round · long words (8+ letters) +30 ·
+        hidden welds +40 · streaks pay up to +50 · a hint costs 10 · time left over is +2 per second.
+      </p>
+      <p class="keys">Keys: <b>1–8</b> cut word 1 · <b>Q–U</b> cut word 2 · <b>Enter</b> weld · <b>H</b> hint · <b>S</b> skip · <b>M</b> mute · <b>Esc</b> menu</p>
+    </div>
+
+    <button id="btn-start" type="button" class="big-btn">▶ START SPLICING</button>
+    <p id="best-line" class="best-line"></p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <span id="hud-round" class="hud-item">Round 1/10</span>
+      <span id="hud-score" class="hud-item">Score 0</span>
+      <span id="hud-streak" class="hud-item">Streak —</span>
+      <span class="hud-item time"><span id="hud-time">2:30</span><span class="time-bar"><span id="time-fill"></span></span></span>
+    </div>
+
+    <div class="words">
+      <div class="word-block">
+        <div class="word-label">WORD 1 — keep the front <span class="key-hint">(keys 1–8)</span></div>
+        <div id="word-a" class="word"></div>
+      </div>
+      <div class="weld-sign">+</div>
+      <div class="word-block">
+        <div class="word-label">WORD 2 — keep the back <span class="key-hint">(keys Q–U)</span></div>
+        <div id="word-b" class="word"></div>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="preview-label">YOUR WELD</div>
+      <div id="preview-word" class="preview-word">— ? —</div>
+      <div id="preview-note" class="preview-note"></div>
+    </div>
+
+    <p id="message" class="message"></p>
+    <p id="attempts" class="attempts"></p>
+
+    <div class="actions">
+      <button id="btn-submit" type="button" class="btn primary">⚡ WELD IT (Enter)</button>
+      <button id="btn-hint" type="button" class="btn">💡 Hint (−10) [H]</button>
+      <button id="btn-skip" type="button" class="btn">⏭ Skip [S]</button>
+    </div>
+
+    <div class="made">
+      <div class="made-label">WORDS WELDED</div>
+      <div id="words-made" class="made-list"></div>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-over" class="screen" hidden>
+    <h1 class="title small">TIME'S UP!</h1>
+    <p class="tagline">The book closes. Here's what you welded.</p>
+    <div class="final-score"><span id="final-score">0</span><span class="final-label">POINTS</span></div>
+    <p id="final-stats" class="final-stats"></p>
+    <div class="made">
+      <div class="made-label">YOUR WORDS</div>
+      <div id="final-words" class="made-list"></div>
+    </div>
+    <div class="actions">
+      <button id="btn-again" type="button" class="btn primary big-btn">↻ PLAY AGAIN (R)</button>
+      <button id="btn-menu" type="button" class="btn">Menu (Esc)</button>
+    </div>
+  </section>
+
+  <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
